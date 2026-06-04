@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HuellaViva – Protectora de Animales</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&family=Epilogue:wght@300;400;600;800&display=swap" rel="stylesheet"/>
+
+<style>
+/*
+  ╔══════════════════════════════════════════════════════╗
+  ║  AESTHETIC DIRECTION: OPCIÓN B — ORGÁNICO OSCURO 3D  ║
+  ║  Paleta: Verde profundo + ámbar dorado + crema humo  ║
+  ║  Concepto: Naturaleza viva con profundidad cósmica   ║
+  ║  3D: Perspectiva extrema en todos los componentes    ║
+  ╚══════════════════════════════════════════════════════╝
+*/
+
+:root {
+  --bg:        #0d1117;
+  --surface:   #141b24;
+  --surface2:  #1a2535;
+  --text:      #f0e6d3;
+  --text2:     #8a9bb0;
+  --amber:     #e8a020;
+  --amber2:    #f5c842;
+  --green:     #2a7a3b;
+  --green2:    #3da854;
+  --terra:     #c44b1a;
+  --cream:     #f5ede0;
+  --gold:      #d4af37;
+  --r:         16px;
+  --rL:        24px;
+  --ease:      cubic-bezier(.4,0,.2,1);
+  --spring:    cubic-bezier(.34,1.56,.64,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'Epilogue',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  cursor:none;
+}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{cursor:none;font-family:inherit;border:none;background:none}
+
+/* ══════════════════════════════════════
+   CUSTOM CURSOR
+══════════════════════════════════════ */
+#cursor{
+  position:fixed;
+  width:16px;height:16px;
+  border-radius:50%;
+  background:var(--amber);
+  pointer-events:none;
+  z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:width .2s,height .2s,background .2s;
+  mix-blend-mode:difference;
+}
+#cursor-ring{
+  position:fixed;
+  width:44px;height:44px;
+  border-radius:50%;
+  border:1.5px solid rgba(232,160,32,.5);
+  pointer-events:none;
+  z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:width .3s,height .3s,border-color .3s;
+}
+body:has(a:hover) #cursor,
+body:has(button:hover) #cursor{width:36px;height:36px;background:var(--amber2);}
+body:has(a:hover) #cursor-ring,
+body:has(button:hover) #cursor-ring{width:60px;height:60px;border-color:var(--amber);}
+
+/* ══════════════════════════════════════
+   SCROLL REVEAL 3D
+══════════════════════════════════════ */
+.r3d{
+  opacity:0;
+  transform:perspective(800px) rotateX(25deg) translateY(60px);
+  transition:opacity .8s var(--ease), transform .8s var(--ease);
+  transform-origin:center bottom;
+}
+.r3d.vis{opacity:1;transform:perspective(800px) rotateX(0deg) translateY(0);}
+.r3d[data-d="1"]{transition-delay:.1s}
+.r3d[data-d="2"]{transition-delay:.2s}
+.r3d[data-d="3"]{transition-delay:.3s}
+.r3d[data-d="4"]{transition-delay:.4s}
+
+/* ══════════════════════════════════════
+   HEADER
+══════════════════════════════════════ */
+header{
+  position:fixed;top:0;left:0;right:0;
+  z-index:500;
+  padding:0 40px;
+  height:72px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background .4s,backdrop-filter .4s,border-color .4s;
+  border-bottom:1px solid transparent;
+}
+header.scrolled{
+  background:rgba(13,17,23,.85);
+  backdrop-filter:blur(20px);
+  border-color:rgba(232,160,32,.12);
+}
+
+.brand{display:flex;align-items:center;gap:14px}
+.brand-name{
+  font-family:'Fraunces',serif;
+  font-size:1.5rem;font-weight:900;
+  letter-spacing:-.03em;
+  background:linear-gradient(135deg,var(--cream),var(--amber));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* Logo SVG */
+.logo-svg{width:44px;height:44px;flex-shrink:0;filter:drop-shadow(0 0 10px rgba(232,160,32,.4));}
+
+nav ul{display:flex;gap:4px}
+nav a{
+  font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--text2);padding:8px 18px;border-radius:50px;
+  position:relative;overflow:hidden;
+  transition:color .3s;
+}
+nav a::before{
+  content:'';position:absolute;inset:0;border-radius:50px;
+  background:linear-gradient(135deg,var(--amber),var(--terra));
+  transform:scaleX(0);transform-origin:left center;
+  transition:transform .35s var(--ease);z-index:-1;
+}
+nav a:hover{color:var(--bg);}
+nav a:hover::before{transform:scaleX(1);}
+
+.hamburger{display:none;flex-direction:column;gap:5px;width:40px;height:40px;padding:8px;border-radius:8px;}
+.hamburger span{display:block;width:100%;height:2px;background:var(--text);border-radius:2px;transition:.3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.mobile-menu{
+  display:none;flex-direction:column;
+  position:fixed;top:72px;left:0;right:0;
+  background:rgba(13,17,23,.97);backdrop-filter:blur(20px);
+  padding:16px 24px 24px;gap:4px;z-index:499;
+  border-bottom:1px solid rgba(232,160,32,.1);
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{
+  font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--text2);padding:12px 16px;border-radius:8px;
+  transition:.3s;
+}
+.mobile-menu a:hover{background:rgba(232,160,32,.1);color:var(--amber);}
+
+/* ══════════════════════════════════════
+   CANVAS BACKGROUND
+══════════════════════════════════════ */
+#bgCanvas{
+  position:fixed;top:0;left:0;
+  width:100%;height:100%;
+  z-index:-1;pointer-events:none;
+  opacity:.6;
+}
+
+/* ══════════════════════════════════════
+   HERO
+══════════════════════════════════════ */
+#inicio{padding:0 40px 80px;max-width:1400px;margin:0 auto;}
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding-top:72px;
+  perspective:1200px;
+}
+.hero-scene{
+  position:relative;
+  transform-style:preserve-3d;
+}
+
+.hero-eyebrow{
+  font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--amber);margin-bottom:24px;
+  display:flex;align-items:center;gap:12px;
+}
+.hero-eyebrow::before{
+  content:'';width:40px;height:1px;background:var(--amber);
+}
+
+.hero-title{
+  font-family:'Fraunces',serif;
+  font-size:clamp(3.5rem,9vw,7.5rem);
+  font-weight:900;line-height:.95;
+  letter-spacing:-.04em;
+  margin-bottom:32px;
+}
+.hero-title .word{
+  display:inline-block;overflow:hidden;margin-right:.18em;
+}
+.hero-title .word span{
+  display:inline-block;
+  transform:translateY(110%);
+  animation:wordUp .9s var(--spring) forwards;
+}
+.hero-title .word:nth-child(1) span{animation-delay:.1s}
+.hero-title .word:nth-child(2) span{animation-delay:.25s}
+.hero-title .word:nth-child(3) span{animation-delay:.4s}
+.hero-title .word:nth-child(4) span{animation-delay:.55s}
+.hero-title .word:nth-child(5) span{animation-delay:.7s}
+.hero-title .word:nth-child(6) span{animation-delay:.85s}
+.hero-title .accent{
+  font-style:italic;
+  background:linear-gradient(135deg,var(--amber),var(--terra) 60%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+@keyframes wordUp{to{transform:translateY(0)}}
+
+.hero-sub{
+  font-size:1.05rem;line-height:1.8;
+  color:var(--text2);max-width:520px;margin-bottom:48px;
+  opacity:0;animation:fadeUp .8s var(--ease) 1s forwards;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+.hero-cta-row{
+  display:flex;gap:16px;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .8s var(--ease) 1.2s forwards;
+}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:16px 36px;border-radius:50px;
+  font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;font-weight:600;
+  transition:.4s var(--spring);
+  position:relative;overflow:hidden;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--amber),var(--terra));
+  color:var(--bg);
+  box-shadow:0 0 40px rgba(232,160,32,.3), inset 0 1px 0 rgba(255,255,255,.3);
+}
+.btn-primary:hover{
+  transform:translateY(-4px) scale(1.03);
+  box-shadow:0 20px 60px rgba(232,160,32,.45);
+}
+.btn-outline{
+  border:1px solid rgba(232,160,32,.3);
+  color:var(--amber);
+}
+.btn-outline:hover{
+  background:rgba(232,160,32,.1);
+  border-color:var(--amber);
+  transform:translateY(-4px);
+}
+
+/* floating 3D orbs in hero */
+.hero-orbs{
+  position:absolute;right:-80px;top:50%;
+  transform:translateY(-50%);
+  width:520px;height:520px;
+  pointer-events:none;
+}
+.orb{
+  position:absolute;border-radius:50%;
+  filter:blur(1px);
+  animation:float 6s ease-in-out infinite;
+}
+.orb1{
+  width:300px;height:300px;
+  background:radial-gradient(circle at 30% 30%,rgba(232,160,32,.25),rgba(196,75,26,.1) 60%,transparent);
+  border:1px solid rgba(232,160,32,.15);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  animation-duration:7s;
+}
+.orb2{
+  width:200px;height:200px;
+  background:radial-gradient(circle at 40% 30%,rgba(42,122,59,.2),transparent 70%);
+  border:1px solid rgba(42,122,59,.2);
+  top:10%;right:10%;
+  animation-duration:5s;animation-delay:.5s;
+}
+.orb3{
+  width:140px;height:140px;
+  background:radial-gradient(circle at 50% 40%,rgba(245,200,66,.15),transparent);
+  border:1px solid rgba(245,200,66,.1);
+  bottom:15%;left:20%;
+  animation-duration:8s;animation-delay:1s;
+}
+@keyframes float{
+  0%,100%{transform:translate(-50%,-50%) translateY(0) rotateY(0deg)}
+  33%{transform:translate(-50%,-50%) translateY(-20px) rotateY(5deg)}
+  66%{transform:translate(-50%,-50%) translateY(10px) rotateY(-5deg)}
+}
+
+.scroll-indicator{
+  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  opacity:0;animation:fadeUp .8s var(--ease) 1.5s forwards;
+}
+.scroll-line{
+  width:1px;height:60px;
+  background:linear-gradient(to bottom,transparent,var(--amber),transparent);
+  animation:scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse{
+  0%,100%{transform:scaleY(1);opacity:.5}
+  50%{transform:scaleY(1.3);opacity:1}
+}
+.scroll-text{
+  font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text2);
+}
+
+/* ══════════════════════════════════════
+   SECTION COMMON
+══════════════════════════════════════ */
+.section-wrap{padding:100px 40px;max-width:1400px;margin:0 auto;}
+.section-line{
+  display:flex;align-items:center;gap:16px;margin-bottom:16px;
+}
+.section-tag{
+  font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--amber);
+}
+.tag-line{height:1px;width:60px;background:var(--amber);opacity:.5;}
+.section-title{
+  font-family:'Fraunces',serif;
+  font-size:clamp(2.2rem,5vw,4rem);
+  font-weight:900;line-height:1.05;letter-spacing:-.03em;
+  color:var(--text);
+}
+.section-title em{
+  font-style:italic;
+  background:linear-gradient(135deg,var(--amber),var(--terra));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* ══════════════════════════════════════
+   PETS GRID — ASIMÉTRICO 3D
+══════════════════════════════════════ */
+.pets-header{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:48px;flex-wrap:wrap;gap:16px;
+}
+
+.pets-grid{
+  display:grid;
+  grid-template-columns: 3fr 2fr;
+  grid-template-rows:auto auto;
+  gap:20px;
+  perspective:1000px;
+}
+/* Card 1 spans 2 rows */
+.pet-card:nth-child(1){grid-row:1/3;grid-column:1/2;}
+
+.pet-card{
+  position:relative;border-radius:var(--rL);
+  overflow:hidden;
+  background:var(--surface);
+  border:1px solid rgba(255,255,255,.06);
+  transform-style:preserve-3d;
+  transform:perspective(1000px) rotateX(0) rotateY(0);
+  transition:box-shadow .4s, border-color .4s;
+  will-change:transform;
+}
+.pet-card:hover{
+  border-color:rgba(232,160,32,.25);
+  box-shadow:
+    0 30px 80px rgba(0,0,0,.5),
+    0 0 0 1px rgba(232,160,32,.1),
+    inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+.pet-img{
+  position:relative;overflow:hidden;
+}
+.pet-card:nth-child(1) .pet-img{height:420px;}
+.pet-card:nth-child(2) .pet-img,
+.pet-card:nth-child(3) .pet-img,
+.pet-card:nth-child(4) .pet-img{height:220px;}
+
+.pet-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .8s var(--ease),filter .8s;
+  will-change:transform;
+}
+.pet-card:hover .pet-img img{transform:scale(1.08);filter:brightness(1.05);}
+
+.pet-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(13,17,23,.95) 0%,rgba(13,17,23,.3) 50%,transparent 100%);
+  transition:opacity .4s;
+}
+
+/* hover reveal info */
+.pet-reveal{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:24px;
+  transform:translateY(8px);
+  transition:transform .4s var(--spring);
+}
+.pet-card:hover .pet-reveal{transform:translateY(0);}
+
+.pet-badge{
+  display:inline-block;
+  padding:5px 14px;border-radius:50px;
+  font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;
+  background:linear-gradient(135deg,var(--amber),var(--terra));
+  color:var(--bg);font-weight:700;
+  margin-bottom:10px;
+  box-shadow:0 4px 20px rgba(232,160,32,.3);
+}
+.pet-name{
+  font-family:'Fraunces',serif;
+  font-size:1.8rem;font-weight:900;letter-spacing:-.03em;
+  color:var(--text);line-height:1;
+}
+.pet-card:nth-child(2) .pet-name,
+.pet-card:nth-child(3) .pet-name,
+.pet-card:nth-child(4) .pet-name{font-size:1.3rem;}
+
+.pet-desc{
+  font-size:.82rem;line-height:1.65;
+  color:rgba(240,230,211,.65);margin-top:8px;
+  transform:translateY(10px);opacity:0;
+  transition:transform .4s var(--ease) .05s, opacity .4s var(--ease) .05s;
+}
+.pet-card:hover .pet-desc{transform:translateY(0);opacity:1;}
+
+.pet-tags{
+  display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;
+  transform:translateY(10px);opacity:0;
+  transition:transform .4s var(--ease) .1s, opacity .4s var(--ease) .1s;
+}
+.pet-card:hover .pet-tags{transform:translateY(0);opacity:1;}
+.pet-tag{
+  font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;
+  padding:3px 10px;border-radius:50px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  color:var(--text2);
+}
+
+/* 3D shine */
+.pet-shine{
+  position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.06),transparent 70%);
+  opacity:0;transition:opacity .3s;pointer-events:none;
+}
+.pet-card:hover .pet-shine{opacity:1;}
+
+/* ══════════════════════════════════════
+   SECTION DIVIDER
+══════════════════════════════════════ */
+.divider{
+  padding:0 40px;max-width:1400px;margin:0 auto;
+}
+.divider-svg{width:100%;overflow:visible;}
+
+/* ══════════════════════════════════════
+   ACERCA DE — 3D GRID
+══════════════════════════════════════ */
+#acerca-de{
+  background:
+    radial-gradient(ellipse at 20% 0%,rgba(42,122,59,.12) 0%,transparent 60%),
+    radial-gradient(ellipse at 80% 100%,rgba(196,75,26,.08) 0%,transparent 60%),
+    var(--bg);
+  position:relative;overflow:hidden;
+}
+#acerca-de::before{
+  content:'';position:absolute;
+  top:-200px;left:-200px;right:-200px;bottom:-200px;
+  background:
+    repeating-linear-gradient(0deg,transparent,transparent 79px,rgba(255,255,255,.02) 80px),
+    repeating-linear-gradient(90deg,transparent,transparent 79px,rgba(255,255,255,.02) 80px);
+  pointer-events:none;
+}
+
+.about-founder-label{
+  font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--text2);margin-bottom:6px;
+}
+.about-founder-name{
+  font-family:'Fraunces',serif;
+  font-size:1.1rem;font-weight:700;
+  color:var(--amber);
+}
+
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  margin-top:48px;
+  perspective:1200px;
+}
+
+.about-card{
+  border-radius:var(--rL);overflow:hidden;
+  position:relative;
+  transform-style:preserve-3d;
+  transition:transform .6s var(--spring), box-shadow .6s;
+}
+.about-card:hover{
+  transform:perspective(1000px) rotateY(-4deg) rotateX(3deg) translateZ(20px);
+  box-shadow:20px 20px 60px rgba(0,0,0,.5),-5px -5px 20px rgba(232,160,32,.05);
+}
+.about-card.right:hover{
+  transform:perspective(1000px) rotateY(4deg) rotateX(3deg) translateZ(20px);
+  box-shadow:-20px 20px 60px rgba(0,0,0,.5);
+}
+
+.about-card.text-card{
+  background:var(--surface);
+  border:1px solid rgba(255,255,255,.06);
+  padding:40px;
+  display:flex;flex-direction:column;justify-content:center;
+  min-height:300px;
+}
+.about-card.text-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--amber),transparent);
+}
+.about-card.text-card h3{
+  font-family:'Fraunces',serif;
+  font-size:1.5rem;font-weight:700;
+  color:var(--text);margin-bottom:16px;
+}
+.about-card.text-card p{
+  font-size:.9rem;line-height:1.8;color:var(--text2);
+}
+.about-card.text-card p+p{margin-top:12px;}
+
+.about-card.img-card{
+  min-height:300px;overflow:hidden;
+}
+.about-card.img-card img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .8s var(--ease);
+}
+.about-card.img-card:hover img{transform:scale(1.06);}
+.img-label{
+  position:absolute;bottom:16px;left:16px;
+  background:rgba(13,17,23,.7);backdrop-filter:blur(8px);
+  border:1px solid rgba(232,160,32,.2);
+  color:var(--text);
+  font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:6px 14px;border-radius:50px;
+}
+
+/* stats */
+.stats-row{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:16px;margin-top:48px;
+}
+.stat-card{
+  background:var(--surface);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:var(--rL);padding:32px 24px;
+  text-align:center;
+  position:relative;overflow:hidden;
+  transform-style:preserve-3d;
+  transition:transform .5s var(--spring),box-shadow .5s;
+}
+.stat-card:hover{
+  transform:perspective(600px) rotateX(-8deg) translateY(-8px);
+  box-shadow:0 30px 60px rgba(0,0,0,.4),0 0 0 1px rgba(232,160,32,.15);
+}
+.stat-card::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% -20%,rgba(232,160,32,.1),transparent 70%);
+  opacity:0;transition:opacity .4s;
+}
+.stat-card:hover::after{opacity:1;}
+.stat-num{
+  font-family:'Fraunces',serif;
+  font-size:3.5rem;font-weight:900;
+  background:linear-gradient(135deg,var(--amber2),var(--amber));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1;
+}
+.stat-lbl{
+  font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--text2);margin-top:10px;
+}
+.stat-icon{
+  position:absolute;top:20px;right:20px;
+  width:36px;height:36px;
+  background:rgba(232,160,32,.08);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+}
+.stat-icon svg{width:18px;height:18px;stroke:var(--amber);fill:none;stroke-width:1.8;}
+
+/* timeline */
+.timeline{
+  margin-top:64px;
+  position:relative;padding:0 0 0 0;
+}
+.timeline-title{
+  font-family:'Fraunces',serif;
+  font-size:1.6rem;font-weight:700;
+  color:var(--text);margin-bottom:40px;
+}
+.timeline-track{
+  display:flex;gap:0;
+  position:relative;
+}
+.timeline-track::before{
+  content:'';
+  position:absolute;top:16px;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--amber),var(--green),var(--terra),transparent);
+}
+.tl-item{
+  flex:1;padding-top:40px;padding-right:20px;
+  position:relative;cursor:default;
+}
+.tl-dot{
+  position:absolute;top:8px;left:0;
+  width:16px;height:16px;border-radius:50%;
+  background:var(--amber);
+  box-shadow:0 0 0 4px rgba(232,160,32,.2), 0 0 20px rgba(232,160,32,.4);
+  transition:transform .3s var(--spring);
+}
+.tl-item:hover .tl-dot{transform:scale(1.5);}
+.tl-year{
+  font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--amber);margin-bottom:6px;
+}
+.tl-event{
+  font-size:.82rem;line-height:1.55;color:var(--text2);
+}
+
+/* ══════════════════════════════════════
+   CONTACTO
+══════════════════════════════════════ */
+#contacto{
+  background:
+    radial-gradient(ellipse at 70% 0%,rgba(196,75,26,.08) 0%,transparent 60%),
+    var(--bg);
+  position:relative;
+}
+
+.contact-wrap{
+  display:grid;grid-template-columns:3fr 2fr;
+  gap:32px;margin-top:56px;align-items:start;
+}
+
+/* Form */
+.contact-form{
+  background:var(--surface);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:var(--rL);padding:44px;
+  position:relative;overflow:hidden;
+  transform-style:preserve-3d;
+  transition:box-shadow .4s;
+}
+.contact-form::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--terra),var(--amber),var(--green2));
+}
+.contact-form:hover{
+  box-shadow:0 40px 80px rgba(0,0,0,.3),0 0 0 1px rgba(232,160,32,.08);
+}
+
+/* Float label inputs */
+.field{position:relative;margin-bottom:24px;}
+.field label{
+  position:absolute;top:16px;left:16px;
+  font-size:.8rem;color:var(--text2);
+  pointer-events:none;
+  transition:.3s var(--ease);transform-origin:left top;
+}
+.field input:focus ~ label,
+.field input:not(:placeholder-shown) ~ label,
+.field textarea:focus ~ label,
+.field textarea:not(:placeholder-shown) ~ label{
+  transform:translateY(-22px) scale(.75);
+  color:var(--amber);
+}
+.field input,
+.field textarea{
+  width:100%;
+  padding:16px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:var(--r);
+  font-family:'Epilogue',sans-serif;
+  font-size:.9rem;color:var(--text);
+  outline:none;resize:vertical;
+  transition:border-color .3s, box-shadow .3s, background .3s;
+}
+.field input::placeholder,
+.field textarea::placeholder{color:transparent;}
+.field input:focus,
+.field textarea:focus{
+  border-color:var(--amber);
+  background:rgba(232,160,32,.04);
+  box-shadow:0 0 0 4px rgba(232,160,32,.08), 0 0 30px rgba(232,160,32,.05);
+}
+.field input.err,
+.field textarea.err{
+  border-color:var(--terra);
+  box-shadow:0 0 0 3px rgba(196,75,26,.12);
+  animation:shake .4s var(--ease);
+}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-8px)}
+  40%{transform:translateX(8px)}
+  60%{transform:translateX(-5px)}
+  80%{transform:translateX(5px)}
+}
+.field .err-msg{
+  font-size:.7rem;color:var(--terra);
+  margin-top:5px;padding-left:4px;
+  display:none;
+}
+.field .err-msg.show{display:block;}
+
+.form-row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+
+.btn-submit{
+  width:100%;padding:18px;
+  background:linear-gradient(135deg,var(--amber),var(--terra));
+  color:var(--bg);border-radius:50px;
+  font-family:'Epilogue',sans-serif;
+  font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  transition:.4s var(--spring);
+  position:relative;overflow:hidden;
+  box-shadow:0 8px 40px rgba(232,160,32,.25);
+  margin-top:8px;
+}
+.btn-submit::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.2),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.btn-submit:hover{
+  transform:translateY(-4px) scale(1.02);
+  box-shadow:0 20px 60px rgba(232,160,32,.45);
+}
+.btn-submit:hover::before{opacity:1;}
+.btn-submit:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+
+.spinner-svg{width:18px;height:18px;animation:spin .7s linear infinite;display:none;}
+.btn-submit.loading .spinner-svg{display:block;}
+.btn-submit.loading .btn-txt{display:none;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.check-svg{
+  width:20px;height:20px;display:none;
+}
+.btn-submit.success .btn-txt{display:none;}
+.btn-submit.success .check-svg{display:block;}
+.btn-submit.success .spinner-svg{display:none;}
+.btn-submit.success{background:linear-gradient(135deg,var(--green),var(--green2));}
+
+.check-path{
+  stroke-dasharray:40;stroke-dashoffset:40;
+  transition:stroke-dashoffset .6s var(--ease) .1s;
+}
+.btn-submit.success .check-path{stroke-dashoffset:0;}
+
+/* Contact info */
+.contact-info{
+  position:relative;
+}
+.contact-info-card{
+  background:var(--surface);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:var(--rL);padding:36px;
+  transform-style:preserve-3d;
+  transition:transform .5s var(--spring),box-shadow .5s;
+}
+.contact-info-card:hover{
+  transform:perspective(800px) rotateY(4deg) rotateX(2deg);
+  box-shadow:-20px 20px 60px rgba(0,0,0,.4);
+}
+.contact-info-card::before{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:3px;
+  border-radius:0 var(--rL) var(--rL) 0;
+  background:linear-gradient(to bottom,var(--amber),var(--terra));
+}
+.info-title{
+  font-family:'Fraunces',serif;
+  font-size:1.3rem;font-weight:700;
+  color:var(--text);margin-bottom:28px;
+}
+.info-item{
+  display:flex;gap:14px;margin-bottom:20px;
+}
+.info-icon{
+  width:40px;height:40px;flex-shrink:0;
+  background:rgba(232,160,32,.08);
+  border:1px solid rgba(232,160,32,.15);
+  border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  transition:.3s;
+}
+.info-item:hover .info-icon{
+  background:rgba(232,160,32,.15);
+  transform:scale(1.1) rotate(-5deg);
+}
+.info-icon svg{width:16px;height:16px;stroke:var(--amber);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.info-text strong{
+  display:block;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--amber);margin-bottom:3px;
+}
+.info-text span{font-size:.85rem;color:var(--text2);line-height:1.6;}
+
+/* map box */
+.map-box{
+  margin-top:20px;
+  background:rgba(232,160,32,.04);
+  border:1px solid rgba(232,160,32,.1);
+  border-radius:var(--r);padding:24px;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.map-box::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50%,rgba(232,160,32,.05),transparent 70%);
+}
+.map-pin{width:36px;height:36px;stroke:var(--amber);fill:none;stroke-width:1.5;margin:0 auto 8px;}
+.map-box p{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text2);}
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+footer{
+  background:var(--surface);
+  border-top:1px solid rgba(255,255,255,.05);
+  padding:48px 40px;
+  position:relative;overflow:hidden;
+}
+footer::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--amber),var(--terra),var(--green2),transparent);
+}
+.footer-inner{
+  max-width:1400px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:24px;flex-wrap:wrap;
+}
+.footer-quote{
+  font-family:'Fraunces',serif;
+  font-style:italic;font-size:1rem;
+  color:var(--text2);max-width:280px;line-height:1.5;
+}
+.footer-quote span{color:var(--amber);}
+.footer-credits{
+  text-align:center;font-size:.78rem;
+  color:var(--text2);line-height:1.8;
+}
+.footer-credits strong{color:var(--text);}
+.footer-year{font-size:.7rem;color:rgba(138,155,176,.5);margin-top:4px;}
+
+.footer-nav{
+  display:flex;flex-direction:column;
+  align-items:flex-end;gap:8px;
+}
+.footer-nav a{
+  font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--text2);transition:.3s;
+}
+.footer-nav a:hover{color:var(--amber);}
+
+/* back-to-top */
+.back-top{
+  position:fixed;bottom:32px;right:32px;
+  width:48px;height:48px;border-radius:50%;
+  background:linear-gradient(135deg,var(--amber),var(--terra));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 30px rgba(232,160,32,.4);
+  opacity:0;pointer-events:none;
+  transition:.4s var(--spring);
+  z-index:200;
+}
+.back-top.show{opacity:1;pointer-events:auto;}
+.back-top:hover{transform:translateY(-4px) scale(1.1);}
+.back-top svg{width:18px;height:18px;stroke:var(--bg);fill:none;stroke-width:2.5;}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media(max-width:1024px){
+  .hero-orbs{display:none;}
+  .pets-grid{grid-template-columns:1fr 1fr;}
+  .pet-card:nth-child(1){grid-row:auto;grid-column:auto;}
+  .pet-card:nth-child(1) .pet-img{height:280px;}
+}
+@media(max-width:768px){
+  #inicio,.section-wrap,footer{padding-left:20px;padding-right:20px;}
+  nav ul,.hamburger{display:flex;}
+  nav ul{display:none;}
+  .hamburger{display:flex;}
+  .pets-grid,.about-grid{grid-template-columns:1fr;}
+  .stats-row{grid-template-columns:1fr 1fr;}
+  .contact-wrap{grid-template-columns:1fr;}
+  .form-row2{grid-template-columns:1fr;}
+  .timeline-track{flex-direction:column;gap:32px;}
+  .timeline-track::before{top:0;left:8px;right:auto;width:1px;height:100%;}
+  .tl-dot{top:0;left:0;}
+  .tl-item{padding-top:0;padding-left:36px;}
+  .footer-inner{flex-direction:column;align-items:center;text-align:center;}
+  .footer-nav{align-items:center;}
+}
+@media(max-width:480px){
+  .stats-row{grid-template-columns:1fr;}
+  .hero-title{font-size:clamp(2.5rem,12vw,4rem);}
+  .btn{padding:13px 24px;font-size:.7rem;}
+  .contact-form{padding:28px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Canvas Background -->
+<canvas id="bgCanvas"></canvas>
+
+<!-- ═══ HEADER ═══ -->
+<header id="siteHeader">
+  <a href="#inicio" class="brand">
+    <svg class="logo-svg" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+      <!-- Abstract human+animal geometric logo -->
+      <circle cx="22" cy="22" r="20" fill="none" stroke="url(#lg1)" stroke-width="1.5" opacity=".4"/>
+      <!-- Animal shape — abstract cat/dog silhouette -->
+      <path d="M14 28 Q12 20 16 16 Q18 12 22 13 Q26 12 28 16 Q32 20 30 28 Q26 32 22 33 Q18 32 14 28Z"
+            fill="url(#lg1)" opacity=".9"/>
+      <!-- Human hand reaching -->
+      <path d="M8 24 Q10 19 14 18 Q16 17 17 19 L16 24" fill="none" stroke="#e8a020" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- Ears -->
+      <path d="M16 15 L14 10 L19 13Z" fill="url(#lg2)"/>
+      <path d="M28 15 L30 10 L25 13Z" fill="url(#lg2)"/>
+      <!-- Eye -->
+      <circle cx="19" cy="20" r="1.8" fill="#0d1117"/>
+      <circle cx="25" cy="20" r="1.8" fill="#0d1117"/>
+      <circle cx="19.6" cy="19.4" r=".7" fill="white"/>
+      <circle cx="25.6" cy="19.4" r=".7" fill="white"/>
+      <defs>
+        <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#e8a020"/>
+          <stop offset="100%" stop-color="#c44b1a"/>
+        </linearGradient>
+        <linearGradient id="lg2" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f5c842"/>
+          <stop offset="100%" stop-color="#e8a020"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <div class="brand-name">HuellaViva</div>
+  </a>
+
+  <nav>
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#acerca-de">Acerca de</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <button class="hamburger" id="menuBtn" aria-label="Menú" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<nav class="mobile-menu" id="mobileMenu">
+  <a href="#inicio"    onclick="closeMenu()">Inicio</a>
+  <a href="#acerca-de" onclick="closeMenu()">Acerca de</a>
+  <a href="#contacto"  onclick="closeMenu()">Contacto</a>
+</nav>
+
+
+<!-- ═══ INICIO ═══ -->
+<section id="inicio">
+  <div class="hero">
+    <div class="hero-scene">
+      <div class="hero-eyebrow">Protectora de Animales · Córdoba, Argentina</div>
+      <h1 class="hero-title">
+        <span class="word"><span>Cada</span></span>
+        <span class="word"><span>vida</span></span>
+        <span class="word"><span class="accent">merece</span></span>
+        <span class="word"><span>una</span></span>
+        <span class="word"><span class="accent">segunda</span></span>
+        <span class="word"><span>oportunidad.</span></span>
+      </h1>
+      <p class="hero-sub">En HuellaViva rescatamos, cuidamos y encontramos un hogar amoroso para perros, gatos y animales en situación de vulnerabilidad. Cada historia importa, cada vida vale.</p>
+      <div class="hero-cta-row">
+        <a href="#contacto" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          Quiero adoptar
+        </a>
+        <a href="#acerca-de" class="btn btn-outline">Conocer más</a>
+      </div>
+    </div>
+
+    <div class="hero-orbs" aria-hidden="true">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span class="scroll-text">Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ MASCOTAS GRID (dentro de #inicio) ═══ -->
+<div class="section-wrap" style="padding-top:0">
+  <div class="pets-header r3d">
+    <div>
+      <div class="section-line">
+        <span class="tag-line"></span>
+        <span class="section-tag">Mascotas en adopción</span>
+      </div>
+      <h2 class="section-title">Buscando su <em>hogar</em></h2>
+    </div>
+  </div>
+
+  <div class="pets-grid">
+
+    <!-- Pet 1 — MAX (grande, ocupa 2 rows) -->
+    <article class="pet-card r3d" data-d="1">
+      <div class="pet-img">
+        <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=800&q=80" alt="Max, labrador" loading="lazy"/>
+        <div class="pet-overlay"></div>
+      </div>
+      <div class="pet-shine"></div>
+      <div class="pet-reveal">
+        <div class="pet-badge">Perro · 3 años</div>
+        <div class="pet-name">Max</div>
+        <p class="pet-desc">Labrador dorado, pura energía e incondicionalidad. Lleva 4 meses esperando una familia activa que le dé el parque y el amor que merece.</p>
+        <div class="pet-tags">
+          <span class="pet-tag">Castrado</span>
+          <span class="pet-tag">Vacunado</span>
+          <span class="pet-tag">Con niños ✓</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Pet 2 — LUNA -->
+    <article class="pet-card r3d" data-d="2">
+      <div class="pet-img">
+        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600&q=80" alt="Luna, gata" loading="lazy"/>
+        <div class="pet-overlay"></div>
+      </div>
+      <div class="pet-shine"></div>
+      <div class="pet-reveal">
+        <div class="pet-badge">Gata · 2 años</div>
+        <div class="pet-name">Luna</div>
+        <p class="pet-desc">Gata persa tranquila y refinada. Ideal para hogares serenos.</p>
+        <div class="pet-tags">
+          <span class="pet-tag">Esterilizada</span>
+          <span class="pet-tag">Interior</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Pet 3 — BETO -->
+    <article class="pet-card r3d" data-d="3">
+      <div class="pet-img">
+        <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&q=80" alt="Beto, mestizo" loading="lazy"/>
+        <div class="pet-overlay"></div>
+      </div>
+      <div class="pet-shine"></div>
+      <div class="pet-reveal">
+        <div class="pet-badge">Perro · 5 años</div>
+        <div class="pet-name">Beto</div>
+        <p class="pet-desc">Rescatado de la calle, leal y eternamente agradecido.</p>
+        <div class="pet-tags">
+          <span class="pet-tag">Castrado</span>
+          <span class="pet-tag">Entrenado</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Pet 4 — MOCHI -->
+    <article class="pet-card r3d" data-d="4">
+      <div class="pet-img">
+        <img src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?w=600&q=80" alt="Mochi, conejo" loading="lazy"/>
+        <div class="pet-overlay"></div>
+      </div>
+      <div class="pet-shine"></div>
+      <div class="pet-reveal">
+        <div class="pet-badge">Conejo · 1 año</div>
+        <div class="pet-name">Mochi</div>
+        <p class="pet-desc">Conejita angora suave como la nieve, llena de curiosidad.</p>
+        <div class="pet-tags">
+          <span class="pet-tag">Esterilizada</span>
+          <span class="pet-tag">Con niños ✓</span>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</div>
+
+
+<!-- ═══ SVG DIVIDER ═══ -->
+<div class="divider" aria-hidden="true">
+  <svg class="divider-svg" viewBox="0 0 1200 60" preserveAspectRatio="none">
+    <path d="M0,30 Q200,0 400,30 Q600,60 800,30 Q1000,0 1200,30" fill="none" stroke="url(#divGrad)" stroke-width="1" opacity=".4">
+      <animate attributeName="d" dur="8s" repeatCount="indefinite"
+        values="M0,30 Q200,0 400,30 Q600,60 800,30 Q1000,0 1200,30;
+                M0,30 Q200,60 400,30 Q600,0 800,30 Q1000,60 1200,30;
+                M0,30 Q200,0 400,30 Q600,60 800,30 Q1000,0 1200,30"/>
+    </path>
+    <defs>
+      <linearGradient id="divGrad">
+        <stop offset="0%" stop-color="transparent"/>
+        <stop offset="30%" stop-color="#e8a020"/>
+        <stop offset="70%" stop-color="#c44b1a"/>
+        <stop offset="100%" stop-color="transparent"/>
+      </linearGradient>
+    </defs>
+  </svg>
+</div>
+
+
+<!-- ═══ ACERCA DE ═══ -->
+<div id="acerca-de">
+  <div class="section-wrap">
+
+    <div class="r3d">
+      <div class="about-founder-label r3d">— Fundadora</div>
+      <div class="about-founder-name r3d">Dra. Ana Gómez</div>
+      <div style="height:24px;"></div>
+      <div class="section-line">
+        <span class="tag-line"></span>
+        <span class="section-tag">Nuestra historia</span>
+      </div>
+      <h2 class="section-title">Una misión nacida<br>del <em>amor</em> por los animales</h2>
+    </div>
+
+    <!-- 2×2 grid: historia fundador | imagen fundador / imagen protectora | historia protectora -->
+    <div class="about-grid">
+
+      <div class="about-card text-card r3d" data-d="1">
+        <h3>Historia del fundador</h3>
+        <p>Veterinaria cordobesa con más de 20 años de experiencia, Ana fundó HuellaViva en 2015 tras rescatar a su primera perra callejera, Canela. Lo que comenzó como un acto de amor se convirtió en una protectora formal con sede propia.</p>
+        <p>Su visión es simple: ningún animal debería sufrir por falta de un hogar. Con ese principio guía, lidera un equipo de 30 voluntarios que trabaja los 365 días del año.</p>
+      </div>
+
+      <div class="about-card img-card right r3d" data-d="2">
+        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&q=80" alt="Imagen del fundador" loading="lazy"/>
+        <span class="img-label">Dra. Ana Gómez</span>
+      </div>
+
+      <div class="about-card img-card r3d" data-d="3">
+        <img src="https://images.unsplash.com/photo-1601758124510-52d02ddb7cbd?w=600&q=80" alt="Imagen de la protectora" loading="lazy"/>
+        <span class="img-label">Nuestras instalaciones</span>
+      </div>
+
+      <div class="about-card text-card right r3d" data-d="4">
+        <h3>Historia de la protectora</h3>
+        <p>HuellaViva opera desde el barrio Alberdi de Córdoba, con un refugio de 800 m² equipado con consultorios veterinarios, áreas de socialización y patios verdes.</p>
+        <p>Llevamos adelante campañas de castración, charlas en escuelas y programas de tenencia responsable en toda la provincia.</p>
+      </div>
+
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card r3d" data-d="1">
+        <div class="stat-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <div class="stat-num" data-target="840">0</div>
+        <div class="stat-lbl">Adopciones exitosas</div>
+      </div>
+      <div class="stat-card r3d" data-d="2">
+        <div class="stat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div class="stat-num" data-target="9">0</div>
+        <div class="stat-lbl">Años de actividad</div>
+      </div>
+      <div class="stat-card r3d" data-d="3">
+        <div class="stat-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="stat-num" data-target="30">0</div>
+        <div class="stat-lbl">Voluntarios activos</div>
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="timeline r3d">
+      <h3 class="timeline-title">Nuestra <em style="font-style:italic;color:var(--amber)">trayectoria</em></h3>
+      <div class="timeline-track">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2015</div>
+          <div class="tl-event">Fundación de HuellaViva. Primera sede en Alberdi, 5 voluntarios.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--terra);box-shadow:0 0 0 4px rgba(196,75,26,.2),0 0 20px rgba(196,75,26,.4);"></div>
+          <div class="tl-year" style="color:var(--terra);">2017</div>
+          <div class="tl-event">Primer programa de castración masiva. 200 cirugías en la provincia.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--green2);box-shadow:0 0 0 4px rgba(61,168,84,.2),0 0 20px rgba(61,168,84,.4);"></div>
+          <div class="tl-year" style="color:var(--green2);">2020</div>
+          <div class="tl-event">Expansión del refugio a 800 m². Incorporación de equipo veterinario propio.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--gold);box-shadow:0 0 0 4px rgba(212,175,55,.2),0 0 20px rgba(212,175,55,.4);"></div>
+          <div class="tl-year" style="color:var(--gold);">2024</div>
+          <div class="tl-event">840 adopciones acumuladas. 30 voluntarios activos en toda Córdoba.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ═══ CONTACTO ═══ -->
+<section id="contacto">
+  <div class="section-wrap">
+    <div class="r3d">
+      <div class="section-line">
+        <span class="tag-line"></span>
+        <span class="section-tag">¿Querés adoptar o ayudar?</span>
+      </div>
+      <h2 class="section-title">Ponete en <em>contacto</em></h2>
+    </div>
+
+    <div class="contact-wrap">
+
+      <!-- Form -->
+      <div class="contact-form r3d" data-d="1">
+        <!-- nombre -->
+        <div class="field">
+          <input type="text" id="nombre" placeholder="Tu nombre y apellido" autocomplete="name"/>
+          <label for="nombre">Nombre y apellido *</label>
+          <div class="err-msg" id="err-nombre">Ingresá tu nombre completo.</div>
+        </div>
+
+        <!-- tel + email -->
+        <div class="form-row2">
+          <div class="field">
+            <input type="tel" id="telefono" placeholder="351 1234567" autocomplete="tel"/>
+            <label for="telefono">N° de teléfono *</label>
+            <div class="err-msg" id="err-telefono">Teléfono inválido.</div>
+          </div>
+          <div class="field">
+            <input type="email" id="email" placeholder="tu@email.com" autocomplete="email"/>
+            <label for="email">Email *</label>
+            <div class="err-msg" id="err-email">Email inválido.</div>
+          </div>
+        </div>
+
+        <!-- edad -->
+        <div class="field">
+          <input type="number" id="edad" placeholder="Tu edad" min="1" max="120"/>
+          <label for="edad">Edad *</label>
+          <div class="err-msg" id="err-edad">Ingresá una edad válida (1–120).</div>
+        </div>
+
+        <!-- comentario -->
+        <div class="field">
+          <textarea id="comentario" rows="4" placeholder="Contanos sobre vos y qué mascota te interesa..."></textarea>
+          <label for="comentario">Comentario *</label>
+          <div class="err-msg" id="err-comentario">Escribí un comentario (mín. 10 caracteres).</div>
+        </div>
+
+        <button class="btn-submit" id="submitBtn" type="button" onclick="enviar()">
+          <!-- spinner -->
+          <svg class="spinner-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"/>
+          </svg>
+          <!-- check -->
+          <svg class="check-svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path class="check-path" d="M4 12l6 6 10-10"/>
+          </svg>
+          <span class="btn-txt">Enviar mensaje</span>
+        </button>
+      </div>
+
+      <!-- Info -->
+      <div class="contact-info r3d" data-d="2">
+        <div class="contact-info-card">
+          <div class="info-title">Datos de la protectora</div>
+
+          <div class="info-item">
+            <div class="info-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div class="info-text">
+              <strong>Dirección</strong>
+              <span>Av. Colón 4520, Barrio Alberdi<br>Córdoba Capital, Argentina</span>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.82a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.02z"/></svg></div>
+            <div class="info-text">
+              <strong>Teléfono</strong>
+              <span>(0351) 456-7890<br>WhatsApp: 351 222-3344</span>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div class="info-text">
+              <strong>Email</strong>
+              <span>huellaviva@gmail.com</span>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div class="info-text">
+              <strong>Horarios</strong>
+              <span>Lunes a Viernes: 9:00 – 18:00<br>Sábados: 9:00 – 13:00</span>
+            </div>
+          </div>
+
+          <div class="map-box">
+            <svg class="map-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <p>Datos de contacto de la protectora</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-quote">
+      "El mundo es un lugar mejor<br>cuando los animales son <span>amados</span>."
+    </div>
+
+    <div class="footer-credits">
+      <div>Diseño del sitio realizado por:</div>
+      <strong>Carlos Riquelme, Vero Marron y Pablo Bruck</strong>
+      <div class="footer-year">© <span id="year"></span> HuellaViva. Todos los derechos reservados.</div>
+    </div>
+
+    <nav class="footer-nav">
+      <a href="#inicio">Inicio</a>
+      <a href="#acerca-de">Acerca de</a>
+      <a href="#contacto">Contacto</a>
+      <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<a href="#inicio" class="back-top" id="backTop" aria-label="Volver arriba">
+  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</a>
+
+
+<!-- ═══ JAVASCRIPT ═══ -->
+<script>
+/* ──── CURSOR MAGNÉTICO ──── */
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function lerp(){
+  rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(lerp);
+})();
+
+/* ──── CANVAS PARTÍCULAS ──── */
+const canvas=document.getElementById('bgCanvas');
+const ctx=canvas.getContext('2d');
+let W,H,particles=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+resize(); window.addEventListener('resize',resize);
+class Particle{
+  constructor(){this.reset();}
+  reset(){
+    this.x=Math.random()*W; this.y=Math.random()*H;
+    this.r=Math.random()*1.5+.5;
+    this.vx=(Math.random()-.5)*.3; this.vy=(Math.random()-.5)*.3;
+    this.alpha=Math.random()*.4+.1;
+    this.color=Math.random()>.5?'232,160,32':'196,75,26';
+  }
+  draw(){
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${this.color},${this.alpha})`;
+    ctx.fill();
+  }
+  update(){
+    this.x+=this.vx; this.y+=this.vy;
+    if(this.x<0||this.x>W||this.y<0||this.y>H)this.reset();
+  }
+}
+for(let i=0;i<120;i++)particles.push(new Particle());
+function animCanvas(){
+  ctx.clearRect(0,0,W,H);
+  // gradient nebula
+  const g=ctx.createRadialGradient(W*.3,H*.3,0,W*.3,H*.3,W*.6);
+  g.addColorStop(0,'rgba(42,122,59,.04)');g.addColorStop(1,'transparent');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const g2=ctx.createRadialGradient(W*.8,H*.7,0,W*.8,H*.7,W*.5);
+  g2.addColorStop(0,'rgba(196,75,26,.04)');g2.addColorStop(1,'transparent');
+  ctx.fillStyle=g2;ctx.fillRect(0,0,W,H);
+  // connections
+  for(let i=0;i<particles.length;i++){
+    for(let j=i+1;j<particles.length;j++){
+      const dx=particles[i].x-particles[j].x, dy=particles[i].y-particles[j].y;
+      const dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<120){
+        ctx.beginPath();
+        ctx.strokeStyle=`rgba(232,160,32,${.08*(1-dist/120)})`;
+        ctx.lineWidth=.5;
+        ctx.moveTo(particles[i].x,particles[i].y);
+        ctx.lineTo(particles[j].x,particles[j].y);
+        ctx.stroke();
+      }
+    }
+    particles[i].draw();particles[i].update();
+  }
+  requestAnimationFrame(animCanvas);
+}
+animCanvas();
+
+/* ──── PARALLAX HERO ──── */
+const heroOrbs=document.querySelector('.hero-orbs');
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  if(heroOrbs)heroOrbs.style.transform=`translateY(calc(-50% + ${y*.3}px))`;
+},{passive:true});
+
+/* ──── HEADER SCROLL ──── */
+const hdr=document.getElementById('siteHeader');
+const bt=document.getElementById('backTop');
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  hdr.classList.toggle('scrolled',y>40);
+  bt.classList.toggle('show',y>400);
+},{passive:true});
+
+/* ──── HAMBURGER ──── */
+const menuBtn=document.getElementById('menuBtn');
+const mobileMenu=document.getElementById('mobileMenu');
+menuBtn.addEventListener('click',()=>{
+  const o=mobileMenu.classList.toggle('open');
+  menuBtn.classList.toggle('open',o);
+  menuBtn.setAttribute('aria-expanded',o);
+});
+function closeMenu(){mobileMenu.classList.remove('open');menuBtn.classList.remove('open');}
+
+/* ──── SCROLL REVEAL 3D ──── */
+const r3ds=document.querySelectorAll('.r3d');
+const ro=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('vis');ro.unobserve(e.target);}
+  });
+},{threshold:.1});
+r3ds.forEach(el=>ro.observe(el));
+
+/* ──── STAT COUNTER ──── */
+const statNums=document.querySelectorAll('.stat-num[data-target]');
+const co=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target, target=+el.dataset.target;
+      let start=0; const dur=1800;
+      const step=ts=>{
+        if(!start)start=ts;
+        const p=Math.min((ts-start)/dur,1);
+        const ease=1-Math.pow(1-p,3);
+        el.textContent=Math.floor(ease*target)+(p<1?'':'+');
+        if(p<1)requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      co.unobserve(el);
+    }
+  });
+},{threshold:.5});
+statNums.forEach(el=>co.observe(el));
+
+/* ──── 3D CARD TILT ──── */
+document.querySelectorAll('.pet-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5;
+    const y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`perspective(1000px) rotateY(${x*18}deg) rotateX(${-y*18}deg) translateZ(10px)`;
+    const shine=card.querySelector('.pet-shine');
+    if(shine)shine.style.background=`radial-gradient(circle at ${(x+.5)*100}% ${(y+.5)*100}%, rgba(255,255,255,.1), transparent 70%)`;
+  });
+  card.addEventListener('mouseleave',()=>{
+    card.style.transform='perspective(1000px) rotateX(0) rotateY(0) translateZ(0)';
+    card.style.transition='transform .6s cubic-bezier(.34,1.56,.64,1), box-shadow .4s';
+    setTimeout(()=>card.style.transition='',600);
+  });
+  card.addEventListener('mouseenter',()=>{card.style.transition='none';});
+});
+
+/* ──── FORM VALIDATION ──── */
+function val(id,fn){
+  const inp=document.getElementById(id);
+  const err=document.getElementById('err-'+id);
+  const ok=fn(inp.value.trim());
+  inp.classList.toggle('err',!ok);
+  err.classList.toggle('show',!ok);
+  return ok;
+}
+
+function enviar(){
+  const v1=val('nombre',   v=>v.length>=3);
+  const v2=val('telefono', v=>/^\+?[\d\s\-]{7,15}$/.test(v));
+  const v3=val('email',    v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+  const v4=val('edad',     v=>{const n=parseInt(v);return!isNaN(n)&&n>=1&&n<=120;});
+  const v5=val('comentario',v=>v.length>=10);
+  if(!(v1&&v2&&v3&&v4&&v5))return;
+
+  const btn=document.getElementById('submitBtn');
+  btn.disabled=true; btn.classList.add('loading');
+
+  setTimeout(()=>{
+    btn.classList.remove('loading'); btn.classList.add('success');
+    setTimeout(()=>{
+      btn.classList.remove('success'); btn.disabled=false;
+      ['nombre','telefono','email','edad','comentario'].forEach(id=>{
+        document.getElementById(id).value='';
+        document.getElementById(id).classList.remove('err');
+      });
+    },3000);
+  },2000);
+}
+
+/* live validation */
+['nombre','telefono','email','edad','comentario'].forEach(id=>{
+  document.getElementById(id)?.addEventListener('input',()=>{
+    document.getElementById(id).classList.remove('err');
+    document.getElementById('err-'+id).classList.remove('show');
+  });
+});
+
+/* ──── YEAR ──── */
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
